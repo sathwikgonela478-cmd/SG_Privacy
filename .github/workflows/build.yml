@@ -24,6 +24,10 @@ jobs:
       - name: Extract project
         run: unzip -o SGPrivacy.zip -d extracted
 
+      - name: Fix Java compatibility
+        run: |
+          find extracted -name '*.java' -exec sed -i 's/var p=getSharedPreferences/android.content.SharedPreferences p=getSharedPreferences/g' {} +
+
       - name: Build APK
         run: |
           PROJECT=$(find extracted -name settings.gradle -printf '%h\n' | head -n 1)
